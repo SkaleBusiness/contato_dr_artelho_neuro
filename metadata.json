@@ -1,0 +1,8 @@
+{
+  "name": "Dr. Artelho Guimarães — Neurologista",
+  "description": "Link da bio exclusivo do Dr. Artelho Guimarães, neurologista com atuação em distúrbios do movimento em Rio Verde – GO.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

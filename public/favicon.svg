@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B4962"/>
+      <stop offset="55%" stop-color="#102433"/>
+      <stop offset="100%" stop-color="#091620"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E9F7FF" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#367FAC" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#E9F7FF" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" stroke="url(#ring)" stroke-width="1.5"/>
+  <path d="M18 44L26.5 20H30L38.5 44H34.9L32.8 37.8H23.7L21.6 44H18ZM24.7 34.8H31.8L28.25 24.3L24.7 34.8Z" fill="#FFFFFF"/>
+  <path d="M46.5 31.5H39.8V34.5H43.4C43.1 38.4 40.3 41 36.6 41C35.8 41 35.1 40.9 34.5 40.7L35.4 43.6C35.9 43.7 36.4 43.8 37 43.8C42.5 43.8 46.5 39.6 46.5 33.4V31.5Z" fill="#E9F7FF" opacity="0.9"/>
+  <circle cx="44" cy="21" r="2.2" fill="#367FAC"/>
+</svg>

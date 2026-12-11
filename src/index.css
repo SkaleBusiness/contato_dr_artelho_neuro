@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+:root {
+  --navy-deep: #102433;
+  --blue-mid: #2B4962;
+  --blue-inst: #367FAC;
+  --blue-ice: #E9F7FF;
+  --white-pure: #FFFFFF;
+}
+
+@layer base {
+  html {
+    font-family: 'Indivisible Sans', 'Indivisible', 'indivisible', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--navy-deep);
+    color: var(--white-pure);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--navy-deep);
+    color: var(--white-pure);
+    overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* ==========================================================================
+   Animated Deep Navy & Institutional Blue Ambient Canvas
+   ========================================================================== */
+
+@keyframes ambientDriftPrimary {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+    opacity: 0.56;
+  }
+}
+
+@keyframes ambientDriftSecondary {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate3d(-5%, 4%, 0) scale(1.1);
+    opacity: 0.44;
+  }
+}
+
+@keyframes ambientGradientFlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -2.5%, 0) rotate(1.5deg);
+  }
+}
+
+.ambient-orb-primary {
+  animation: ambientDriftPrimary 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-orb-secondary {
+  animation: ambientDriftSecondary 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-mesh-flow {
+  animation: ambientGradientFlow 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Blue Liquid Glass & Chroma Glass Surfaces
+   ========================================================================== */
+
+@keyframes liquidShimmerSweep {
+  0%, 62% {
+    transform: translate3d(-135%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  86% {
+    transform: translate3d(235%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(235%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes chromaSheenPulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translate3d(-2%, 0, 0);
+  }
+  50% {
+    opacity: 0.65;
+    transform: translate3d(2%, 0, 0);
+  }
+}
+
+/* Primary CTA — Blue Liquid Glass */
+.liquid-glass-primary {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    rgba(54, 127, 172, 0.52) 0%,
+    rgba(43, 73, 98, 0.66) 52%,
+    rgba(16, 36, 51, 0.78) 100%
+  );
+  border: 1px solid rgba(233, 247, 255, 0.28);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
+  box-shadow:
+    0 20px 44px -14px rgba(5, 14, 22, 0.72),
+    0 6px 20px -4px rgba(54, 127, 172, 0.28),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 0 rgba(54, 127, 172, 0.25);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass-primary {
+    background: linear-gradient(
+      135deg,
+      rgba(54, 127, 172, 0.92) 0%,
+      rgba(43, 73, 98, 0.95) 55%,
+      rgba(16, 36, 51, 0.98) 100%
+    );
+  }
+}
+
+.liquid-glass-primary:hover {
+  border-color: rgba(233, 247, 255, 0.44);
+  box-shadow:
+    0 24px 52px -12px rgba(5, 14, 22, 0.78),
+    0 10px 28px -4px rgba(54, 127, 172, 0.38),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.44),
+    inset 0 -1px 0 0 rgba(233, 247, 255, 0.22);
+}
+
+.liquid-glass-primary:active {
+  transform: scale(0.982);
+}
+
+.liquid-shimmer-beam {
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(233, 247, 255, 0.14) 38%,
+    rgba(255, 255, 255, 0.26) 50%,
+    rgba(233, 247, 255, 0.12) 62%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: liquidShimmerSweep 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Secondary & Institutional Cards — Smoked Navy Chroma Glass */
+.chroma-glass-surface {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(43, 73, 98, 0.34) 0%,
+    rgba(16, 36, 51, 0.68) 58%,
+    rgba(16, 36, 51, 0.84) 100%
+  );
+  border: 1px solid rgba(233, 247, 255, 0.16);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  backdrop-filter: blur(20px) saturate(145%);
+  box-shadow:
+    0 16px 36px -14px rgba(5, 14, 22, 0.68),
+    0 2px 10px -2px rgba(54, 127, 172, 0.12),
+    inset 0 1px 0 0 rgba(233, 247, 255, 0.2),
+    inset 0 -1px 0 0 rgba(54, 127, 172, 0.12);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .chroma-glass-surface {
+    background: linear-gradient(
+      145deg,
+      rgba(43, 73, 98, 0.9) 0%,
+      rgba(16, 36, 51, 0.96) 100%
+    );
+  }
+}
+
+.chroma-glass-surface:hover {
+  border-color: rgba(233, 247, 255, 0.3);
+  box-shadow:
+    0 20px 44px -12px rgba(5, 14, 22, 0.75),
+    0 6px 20px -4px rgba(54, 127, 172, 0.22),
+    inset 0 1px 0 0 rgba(233, 247, 255, 0.3),
+    inset 0 -1px 0 0 rgba(54, 127, 172, 0.18);
+}
+
+.chroma-glass-surface:active {
+  transform: scale(0.985);
+}
+
+/* Subtle top edge specular refraction bar */
+.glass-specular-edge {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(233, 247, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: chromaSheenPulse 9s ease-in-out infinite;
+}
+
+/* Skale Marketing Exclusive Deep-Navy Glass Card */
+.skale-glass-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(
+    160deg,
+    rgba(22, 47, 67, 0.72) 0%,
+    rgba(16, 36, 51, 0.88) 55%,
+    rgba(10, 24, 36, 0.94) 100%
+  );
+  border: 1px solid rgba(233, 247, 255, 0.16);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  box-shadow:
+    0 18px 40px -14px rgba(4, 12, 19, 0.75),
+    inset 0 1px 0 0 rgba(233, 247, 255, 0.22),
+    inset 0 0 28px -12px rgba(54, 127, 172, 0.18);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .skale-glass-card {
+    background: linear-gradient(
+      160deg,
+      rgba(22, 47, 67, 0.96) 0%,
+      rgba(12, 27, 39, 0.98) 100%
+    );
+  }
+}
+
+.skale-glass-card:hover {
+  border-color: rgba(233, 247, 255, 0.28);
+  box-shadow:
+    0 22px 46px -12px rgba(4, 12, 19, 0.82),
+    0 4px 18px -4px rgba(54, 127, 172, 0.22),
+    inset 0 1px 0 0 rgba(233, 247, 255, 0.32);
+}
+
+.skale-glass-card:active {
+  transform: scale(0.986);
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ambient-orb-primary,
+  .ambient-orb-secondary,
+  .ambient-mesh-flow,
+  .liquid-shimmer-beam,
+  .glass-specular-edge {
+    animation: none !important;
+  }
+
+  .liquid-glass-primary,
+  .chroma-glass-surface,
+  .skale-glass-card {
+    transition: none !important;
+  }
+}
