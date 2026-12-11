@@ -17,12 +17,12 @@ const DOCTOR_PORTRAIT_SRC = '/assets/aistudio/foto_artelho_d097ea0d.png';
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-[100dvh] w-full overflow-x-hidden bg-[#102433] text-white">
+      <div className="relative min-h-screen w-full overflow-x-clip bg-[#102433] text-white">
         {/* Animated Deep Navy & Institutional Blue Backdrop */}
         <AmbientBackdrop />
 
         {/* Mobile-first editorial column (centered 480px–520px max on desktop) */}
-        <main className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-[500px] flex-col">
+        <main className="relative z-10 mx-auto flex min-h-screen w-full max-w-[500px] flex-col">
           {/* Protagonist Portrait */}
           <HeroPortrait
             imageSrc={DOCTOR_PORTRAIT_SRC}

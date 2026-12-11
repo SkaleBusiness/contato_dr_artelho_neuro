@@ -17,11 +17,10 @@ export function SkaleMarketingCard() {
 
   return (
     <motion.footer
-      initial={{opacity: 0, y: 20}}
-      whileInView={{opacity: 1, y: 0}}
-      viewport={{once: true, amount: 0.25}}
-      transition={{duration: 0.78, ease: EASE_LUXURY}}
-      className="relative z-10 mt-8 px-5 pb-10"
+      initial={{opacity: 0, y: 14}}
+      animate={{opacity: 1, y: 0}}
+      transition={{duration: 0.68, delay: 0.94, ease: EASE_LUXURY}}
+      className="relative z-10 mt-6 px-5 pb-10"
     >
       <a
         href={SKALE_INSTAGRAM_URL}
@@ -69,7 +68,7 @@ export function SkaleMarketingCard() {
                   src={SKALE_LOGO_SRC}
                   alt="Logomarca Skale Marketing"
                   referrerPolicy="no-referrer"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   onError={() => setLogoError(true)}
                   className="h-[52px] sm:h-[60px] w-auto max-w-[155px] sm:max-w-[185px] object-contain select-none"

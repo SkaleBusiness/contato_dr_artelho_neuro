@@ -8,7 +8,8 @@ export function AmbientBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 overflow-hidden bg-[#102433]"
+      className="pointer-events-none fixed inset-0 overflow-hidden bg-[#102433] transform-gpu"
+      style={{contain: 'strict'}}
     >
       {/* Base directional deep navy to intermediate blue gradient */}
       <div
@@ -19,21 +20,21 @@ export function AmbientBackdrop() {
         }}
       />
 
-      {/* Primary diffuse institutional blue light field */}
+      {/* Primary diffuse institutional blue light field (pure radial gradient, zero filter lag) */}
       <div
-        className="ambient-orb-primary absolute left-1/2 top-[28%] h-[420px] w-[420px] -translate-x-1/2 rounded-full blur-[110px]"
+        className="ambient-orb-primary absolute left-1/2 top-[22%] h-[520px] w-[520px] -translate-x-1/2 rounded-full"
         style={{
           background:
-            'radial-gradient(circle, rgba(54, 127, 172, 0.36) 0%, rgba(43, 73, 98, 0.14) 55%, transparent 78%)',
+            'radial-gradient(circle, rgba(54, 127, 172, 0.3) 0%, rgba(54, 127, 172, 0.14) 34%, rgba(43, 73, 98, 0.05) 58%, transparent 74%)',
         }}
       />
 
       {/* Secondary deeper luminous anchor near lower action zone */}
       <div
-        className="ambient-orb-secondary absolute bottom-[6%] left-1/2 h-[360px] w-[460px] -translate-x-1/2 rounded-full blur-[120px]"
+        className="ambient-orb-secondary absolute bottom-[2%] left-1/2 h-[460px] w-[560px] -translate-x-1/2 rounded-full"
         style={{
           background:
-            'radial-gradient(circle, rgba(54, 127, 172, 0.24) 0%, rgba(43, 73, 98, 0.1) 60%, transparent 80%)',
+            'radial-gradient(circle, rgba(54, 127, 172, 0.22) 0%, rgba(43, 73, 98, 0.1) 38%, rgba(43, 73, 98, 0.03) 60%, transparent 76%)',
         }}
       />
 
