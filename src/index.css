@@ -16,17 +16,12 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    overflow-x: clip;
-    -webkit-overflow-scrolling: touch;
   }
 
   body {
     margin: 0;
-    min-height: 100%;
     background-color: var(--navy-deep);
     color: var(--white-pure);
-    overflow-x: clip;
-    touch-action: pan-y;
     padding-bottom: env(safe-area-inset-bottom);
   }
 }

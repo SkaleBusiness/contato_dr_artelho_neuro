@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {motion, useScroll, useTransform} from 'motion/react';
+import {motion} from 'motion/react';
 
 interface HeroPortraitProps {
   imageSrc: string;
@@ -8,22 +8,17 @@ interface HeroPortraitProps {
 
 /**
  * Full-bleed protagonist portrait with cinematic entrance zoom/fade,
- * scroll-driven GPU parallax, cool edge lighting, and seamless fade into #102433.
+ * cool edge lighting, and seamless fade into #102433.
  */
 export function HeroPortrait({imageSrc, altText}: HeroPortraitProps) {
   const [imageError, setImageError] = useState(false);
-  const {scrollY} = useScroll();
-
-  // Gentle vertical parallax and subtle scale shift during scroll
-  const parallaxY = useTransform(scrollY, [0, 380], [0, 46]);
-  const parallaxScale = useTransform(scrollY, [0, 380], [1, 1.045]);
 
   return (
     <section
       aria-label="Retrato profissional do Dr. Artelho Guimarães"
       className="relative w-full overflow-hidden bg-[#102433]"
     >
-      <div className="relative h-[43svh] min-h-[320px] max-h-[450px] w-full overflow-hidden">
+      <div className="relative h-[39vh] min-h-[270px] max-h-[390px] w-full overflow-hidden">
         {/* Styled fallback container (Zero-Broken-Image Policy) */}
         <div
           aria-hidden="true"
@@ -36,29 +31,24 @@ export function HeroPortrait({imageSrc, altText}: HeroPortraitProps) {
           )}
         </div>
 
-        {/* Parallax + Cinematic entrance wrapper */}
+        {/* Cinematic entrance image */}
         {!imageError && (
-          <motion.div
-            style={{y: parallaxY, scale: parallaxScale}}
-            className="relative h-full w-full will-change-transform"
-          >
-            <motion.img
-              src={imageSrc}
-              alt={altText}
-              referrerPolicy="no-referrer"
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              onError={() => setImageError(true)}
-              initial={{opacity: 0, scale: 1.07}}
-              animate={{opacity: 1, scale: 1}}
-              transition={{
-                opacity: {duration: 0.95, ease: [0.16, 1, 0.3, 1]},
-                scale: {duration: 1.5, ease: [0.16, 1, 0.3, 1]},
-              }}
-              className="h-full w-full object-cover object-[50%_15%] select-none will-change-transform"
-            />
-          </motion.div>
+          <motion.img
+            src={imageSrc}
+            alt={altText}
+            referrerPolicy="no-referrer"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            onError={() => setImageError(true)}
+            initial={{opacity: 0, scale: 1.05}}
+            animate={{opacity: 1, scale: 1}}
+            transition={{
+              opacity: {duration: 0.75, ease: [0.16, 1, 0.3, 1]},
+              scale: {duration: 1.2, ease: [0.16, 1, 0.3, 1]},
+            }}
+            className="h-full w-full object-cover object-[50%_14%] select-none will-change-transform"
+          />
         )}
 
         {/* Subtle blue edge lighting for cool medical-luxury integration */}

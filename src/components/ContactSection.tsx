@@ -12,12 +12,12 @@ export function ContactSection() {
   return (
     <motion.section
       aria-label="Informações de contato"
-      initial={{opacity: 0, y: 12}}
+      initial={{opacity: 1, y: 6}}
       animate={{opacity: 1, y: 0}}
-      transition={{duration: 0.65, delay: 0.86, ease: EASE_LUXURY}}
-      className="relative z-10 mt-6 px-6 text-center"
+      transition={{duration: 0.4, delay: 0.25, ease: EASE_LUXURY}}
+      className="relative z-10 mt-4 px-6 text-center"
     >
-      <div className="mx-auto max-w-[340px] space-y-3">
+      <div className="mx-auto max-w-[340px] space-y-1.5">
         {/* Clickable WhatsApp Number */}
         <div>
           <a

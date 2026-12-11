@@ -17,10 +17,10 @@ export function SkaleMarketingCard() {
 
   return (
     <motion.footer
-      initial={{opacity: 0, y: 14}}
+      initial={{opacity: 1, y: 6}}
       animate={{opacity: 1, y: 0}}
-      transition={{duration: 0.68, delay: 0.94, ease: EASE_LUXURY}}
-      className="relative z-10 mt-6 px-5 pb-10"
+      transition={{duration: 0.4, delay: 0.28, ease: EASE_LUXURY}}
+      className="relative z-10 mt-4 px-5 pb-6"
     >
       <a
         href={SKALE_INSTAGRAM_URL}

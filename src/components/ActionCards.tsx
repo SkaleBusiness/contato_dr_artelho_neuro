@@ -17,13 +17,13 @@ export function ActionCards() {
   return (
     <nav
       aria-label="Ações principais de atendimento"
-      className="relative z-10 mt-6 space-y-3.5 px-5"
+      className="relative z-10 mt-4 space-y-3 px-5"
     >
       {/* 1. Primary CTA — Agende sua consulta (Blue Liquid Glass + Shimmer) */}
       <motion.div
-        initial={{opacity: 0, y: 18}}
+        initial={{opacity: 0, y: 12}}
         animate={{opacity: 1, y: 0}}
-        transition={{duration: 0.72, delay: 0.68, ease: EASE_LUXURY}}
+        transition={{duration: 0.45, delay: 0.22, ease: EASE_LUXURY}}
       >
         <a
           href={WHATSAPP_BOOKING_URL}
@@ -32,7 +32,7 @@ export function ActionCards() {
           onClick={() =>
             trackBioInteraction('whatsapp_schedule_click', 'Agende sua consulta')
           }
-          className="liquid-glass-primary group block w-full px-5 py-4.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9F7FF]/75 focus-visible:ring-offset-2 focus-visible:ring-offset-[#102433]"
+          className="liquid-glass-primary group block w-full px-4.5 py-3.5 sm:px-5 sm:py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9F7FF]/75 focus-visible:ring-offset-2 focus-visible:ring-offset-[#102433]"
         >
           {/* Specular top edge & spaced shimmer sweep */}
           <span aria-hidden="true" className="glass-specular-edge" />
@@ -48,27 +48,27 @@ export function ActionCards() {
             }}
           />
 
-          <div className="relative flex items-center gap-4">
+          <div className="relative flex items-center gap-3.5 sm:gap-4">
             {/* Monochromatic official WhatsApp icon */}
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[15px] border border-[#E9F7FF]/28 bg-[#E9F7FF]/12 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] transition-transform duration-200 group-hover:scale-[1.04]">
-              <WhatsAppIcon className="h-6 w-6" />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-[#E9F7FF]/28 bg-[#E9F7FF]/12 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] transition-transform duration-200 group-hover:scale-[1.04]">
+              <WhatsAppIcon className="h-5.5 w-5.5" />
             </div>
 
             {/* Copy */}
             <div className="min-w-0 flex-1">
-              <h2 className="text-[16px] sm:text-[17px] font-semibold tracking-[0.01em] text-white leading-snug">
+              <h2 className="text-[15.5px] sm:text-[16.5px] font-semibold tracking-[0.01em] text-white leading-snug">
                 Agende sua consulta
               </h2>
-              <p className="mt-0.5 text-[13px] font-normal text-[#E9F7FF]/85 leading-snug">
+              <p className="mt-0.5 text-[12.5px] sm:text-[13px] font-normal text-[#E9F7FF]/85 leading-snug">
                 Entre em contato pelo WhatsApp.
               </p>
-              <p className="mt-1 text-[12.5px] font-medium tracking-[0.04em] text-[#E9F7FF] tabular-nums">
+              <p className="mt-0.5 text-[12px] sm:text-[12.5px] font-medium tracking-[0.04em] text-[#E9F7FF] tabular-nums">
                 (64) 99646-6010
               </p>
             </div>
 
             {/* Directional indicator */}
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E9F7FF]/18 bg-white/[0.06] text-[#E9F7FF] transition-all duration-200 group-hover:translate-x-0.5 group-hover:border-[#E9F7FF]/35 group-hover:bg-white/[0.12]">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E9F7FF]/18 bg-white/[0.06] text-[#E9F7FF] transition-all duration-200 group-hover:translate-x-0.5 group-hover:border-[#E9F7FF]/35 group-hover:bg-white/[0.12]">
               <ArrowRightIcon className="h-4 w-4" />
             </div>
           </div>
@@ -77,9 +77,9 @@ export function ActionCards() {
 
       {/* 2. Secondary CTA — Localização do consultório (Smoked Navy Chroma Glass) */}
       <motion.div
-        initial={{opacity: 0, y: 18}}
+        initial={{opacity: 0, y: 12}}
         animate={{opacity: 1, y: 0}}
-        transition={{duration: 0.72, delay: 0.8, ease: EASE_LUXURY}}
+        transition={{duration: 0.45, delay: 0.28, ease: EASE_LUXURY}}
       >
         <a
           href={CLINIC_LOCATION_URL}
@@ -91,13 +91,13 @@ export function ActionCards() {
               'Localização do consultório',
             )
           }
-          className="chroma-glass-surface group block w-full px-5 py-4.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9F7FF]/75 focus-visible:ring-offset-2 focus-visible:ring-offset-[#102433]"
+          className="chroma-glass-surface group block w-full px-4.5 py-3.5 sm:px-5 sm:py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9F7FF]/75 focus-visible:ring-offset-2 focus-visible:ring-offset-[#102433]"
         >
           <span aria-hidden="true" className="glass-specular-edge opacity-70" />
 
-          <div className="relative flex items-start gap-4">
+          <div className="relative flex items-start gap-3.5 sm:gap-4">
             {/* Minimalist Location icon with subtle vertical micro-lift */}
-            <div className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-[#E9F7FF]/18 bg-[#367FAC]/18 text-[#E9F7FF] shadow-[inset_0_1px_0_rgba(233,247,255,0.2)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:text-white">
+            <div className="mt-0.5 flex h-10.5 w-10.5 shrink-0 items-center justify-center rounded-[13px] border border-[#E9F7FF]/18 bg-[#367FAC]/18 text-[#E9F7FF] shadow-[inset_0_1px_0_rgba(233,247,255,0.2)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:text-white">
               <LocationPinIcon className="h-5 w-5" />
             </div>
 
@@ -105,10 +105,10 @@ export function ActionCards() {
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-[15.5px] sm:text-[16px] font-semibold tracking-[0.01em] text-white leading-snug">
+                  <h2 className="text-[15px] sm:text-[15.5px] font-semibold tracking-[0.01em] text-white leading-snug">
                     Localização do consultório
                   </h2>
-                  <p className="mt-0.5 text-[13px] font-normal text-[#E9F7FF]/80 leading-snug">
+                  <p className="mt-0.5 text-[12.5px] font-normal text-[#E9F7FF]/80 leading-snug">
                     Veja como chegar.
                   </p>
                 </div>
@@ -118,7 +118,7 @@ export function ActionCards() {
                 </div>
               </div>
 
-              <div className="mt-3 border-t border-[#E9F7FF]/10 pt-2.5 text-[12.5px] leading-relaxed text-[#E9F7FF]/75">
+              <div className="mt-2.5 border-t border-[#E9F7FF]/10 pt-2 text-[12px] leading-snug text-[#E9F7FF]/75">
                 <p className="font-medium text-[#E9F7FF]/95">
                   VIVSTAR – Centro Clínico
                 </p>
